@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FrontPOS Lite",
+  "version": "2.0.0",
+  "identifier": "uz.zyrvane.frontpos-lite",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "FrontPOS Lite",
+        "width": 1366,
+        "height": 820,
+        "minWidth": 1000,
+        "minHeight": 600,
+        "center": true,
+        "decorations": false,
+        "backgroundColor": "#edf0f4",
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src 'self' about:; connect-src ipc: http://ipc.localhost",
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "zyrvane",
+    "copyright": "© 2026 zyrvane. Сделано с помощью Claude AI",
+    "category": "Business",
+    "shortDescription": "Касса для небольших магазинов",
+    "longDescription": "FrontPOS Lite — касса для небольших магазинов: продажи, приход, возврат поставщику, списание, пересортица и переоценка с печатными формами. Автор: zyrvane. Сделано с помощью Claude AI.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "sidebarImage": "installer/sidebar.bmp",
+        "headerImage": "installer/header.bmp",
+        "languages": [
+          "Russian"
+        ],
+        "displayLanguageSelector": false,
+        "installMode": "both",
+        "startMenuFolder": "FrontPOS Lite"
+      }
+    }
+  },
+  "mainBinaryName": "FrontPOS Lite"
+}
